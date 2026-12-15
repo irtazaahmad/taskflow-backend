@@ -1,12 +1,26 @@
-# \<p align="center">TaskFlow Backend API\</p>
+<h1 align="center">TaskFlow Backend API</h1>
 
-\<p align="center"> \<img src="[https://nestjs.com/img/logo-small.svg](https://nestjs.com/img/logo-small.svg)" width="90" alt="TaskFlow Backend" /> \</p>
+<p align="center">
+  <img src="https://nestjs.com/img/logo-small.svg" width="90" alt="NestJS Logo" />
+</p>
 
-\<p align="center"> A secure REST API for personal task management, built with NestJS, TypeScript and MongoDB. \</p>
+<p align="center">
+  A secure REST API for personal task management, built with NestJS, TypeScript and MongoDB.
+</p>
 
-\<p align="center"> \<img src="[https://img.shields.io/badge/NestJS-Framework-E0234E?logo=nestjs&logoColor=white](https://img.shields.io/badge/NestJS-Framework-E0234E?logo=nestjs&logoColor=white)" alt="NestJS" /> \<img src="[https://img.shields.io/badge/TypeScript-Language-3178C6?logo=typescript&logoColor=white](https://img.shields.io/badge/TypeScript-Language-3178C6?logo=typescript&logoColor=white)" alt="TypeScript" /> \<img src="[https://img.shields.io/badge/MongoDB-Database-47A248?logo=mongodb&logoColor=white](https://img.shields.io/badge/MongoDB-Database-47A248?logo=mongodb&logoColor=white)" alt="MongoDB" /> \<img src="[https://img.shields.io/badge/Mongoose-ODM-880000?logo=mongoose&logoColor=white](https://img.shields.io/badge/Mongoose-ODM-880000?logo=mongoose&logoColor=white)" alt="Mongoose" /> \<img src="[https://img.shields.io/badge/JWT-Authentication-black?logo=jsonwebtokens&logoColor=white](https://img.shields.io/badge/JWT-Authentication-black?logo=jsonwebtokens&logoColor=white)" alt="JWT" /> \</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/NestJS-Framework-E0234E?logo=nestjs&logoColor=white" alt="NestJS" />
+  <img src="https://img.shields.io/badge/TypeScript-Language-3178C6?logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/MongoDB-Database-47A248?logo=mongodb&logoColor=white" alt="MongoDB" />
+  <img src="https://img.shields.io/badge/Mongoose-ODM-880000?logo=mongoose&logoColor=white" alt="Mongoose" />
+  <img src="https://img.shields.io/badge/JWT-Authentication-black?logo=jsonwebtokens&logoColor=white" alt="JWT" />
+</p>
 
-\<p align="center"> \<img src="[https://img.shields.io/badge/Node.js-Runtime-339933?logo=nodedotjs&logoColor=white](https://img.shields.io/badge/Node.js-Runtime-339933?logo=nodedotjs&logoColor=white)" alt="Node.js" /> \<img src="[https://img.shields.io/badge/REST-API-02569B](https://img.shields.io/badge/REST-API-02569B)" alt="REST API" /> \<img src="[https://img.shields.io/badge/Status-In%20Development-orange](https://img.shields.io/badge/Status-In%20Development-orange)" alt="Development status" /> \</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Node.js-Runtime-339933?logo=nodedotjs&logoColor=white" alt="Node.js" />
+  <img src="https://img.shields.io/badge/REST-API-02569B" alt="REST API" />
+  <img src="https://img.shields.io/badge/Status-In%20Development-orange" alt="Development status" />
+</p>
 
 ---
 
