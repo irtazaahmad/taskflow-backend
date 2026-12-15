@@ -1,132 +1,297 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# \<p align="center">TaskFlow Backend API\</p>
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+\<p align="center"> \<img src="[https://nestjs.com/img/logo-small.svg](https://nestjs.com/img/logo-small.svg)" width="90" alt="TaskFlow Backend" /> \</p>
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+\<p align="center"> A secure REST API for personal task management, built with NestJS, TypeScript and MongoDB. \</p>
 
-## Description
+\<p align="center"> \<img src="[https://img.shields.io/badge/NestJS-Framework-E0234E?logo=nestjs&logoColor=white](https://img.shields.io/badge/NestJS-Framework-E0234E?logo=nestjs&logoColor=white)" alt="NestJS" /> \<img src="[https://img.shields.io/badge/TypeScript-Language-3178C6?logo=typescript&logoColor=white](https://img.shields.io/badge/TypeScript-Language-3178C6?logo=typescript&logoColor=white)" alt="TypeScript" /> \<img src="[https://img.shields.io/badge/MongoDB-Database-47A248?logo=mongodb&logoColor=white](https://img.shields.io/badge/MongoDB-Database-47A248?logo=mongodb&logoColor=white)" alt="MongoDB" /> \<img src="[https://img.shields.io/badge/Mongoose-ODM-880000?logo=mongoose&logoColor=white](https://img.shields.io/badge/Mongoose-ODM-880000?logo=mongoose&logoColor=white)" alt="Mongoose" /> \<img src="[https://img.shields.io/badge/JWT-Authentication-black?logo=jsonwebtokens&logoColor=white](https://img.shields.io/badge/JWT-Authentication-black?logo=jsonwebtokens&logoColor=white)" alt="JWT" /> \</p>
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+\<p align="center"> \<img src="[https://img.shields.io/badge/Node.js-Runtime-339933?logo=nodedotjs&logoColor=white](https://img.shields.io/badge/Node.js-Runtime-339933?logo=nodedotjs&logoColor=white)" alt="Node.js" /> \<img src="[https://img.shields.io/badge/REST-API-02569B](https://img.shields.io/badge/REST-API-02569B)" alt="REST API" /> \<img src="[https://img.shields.io/badge/Status-In%20Development-orange](https://img.shields.io/badge/Status-In%20Development-orange)" alt="Development status" /> \</p>
 
-## Project setup
+---
 
-```bash
-$ npm install
+## Overview
+
+TaskFlow is a task management application that allows users to register, authenticate, and securely manage their personal tasks.
+
+Each user has access only to their own tasks through JWT-protected API endpoints.
+
+## Features
+
+- **User Authentication**
+  - User registration
+  - User login
+  - Password hashing using bcrypt
+  - JWT-based authentication
+  - Protected API endpoints
+
+- **Task Management**
+  - Create tasks
+  - Retrieve all personal tasks
+  - Retrieve a task by ID
+  - Update tasks
+  - Delete tasks
+
+- **Security & Validation**
+  - User-specific task ownership
+  - Prevent unauthorized access to other users' tasks
+  - Request validation using DTOs
+  - MongoDB ObjectId validation
+  - Duplicate email protection
+  - Email normalization
+  - Secure password storage
+
+## Tech Stack
+
+| Technology        | Purpose                 |
+| ----------------- | ----------------------- |
+| NestJS            | Backend framework       |
+| TypeScript        | Programming language    |
+| MongoDB           | Database                |
+| Mongoose          | MongoDB object modeling |
+| JWT               | Authentication          |
+| Passport.js       | Authentication strategy |
+| bcryptjs          | Password hashing        |
+| class-validator   | Request validation      |
+| class-transformer | Data transformation     |
+
+## Project Structure
+
+```text
+backend/
+├── src/
+│   ├── auth/
+│   │   ├── dto/
+│   │   ├── guards/
+│   │   ├── strategies/
+│   │   ├── auth.controller.ts
+│   │   ├── auth.module.ts
+│   │   └── auth.service.ts
+│   │
+│   ├── common/
+│   │   └── pipes/
+│   │
+│   ├── tasks/
+│   │   ├── dto/
+│   │   ├── interfaces/
+│   │   ├── schemas/
+│   │   ├── tasks.controller.ts
+│   │   ├── tasks.module.ts
+│   │   └── tasks.service.ts
+│   │
+│   ├── users/
+│   │   ├── dto/
+│   │   ├── schemas/
+│   │   ├── users.controller.ts
+│   │   ├── users.module.ts
+│   │   └── users.service.ts
+│   │
+│   ├── app.module.ts
+│   ├── app.controller.ts
+│   ├── app.service.ts
+│   └── main.ts
+│
+├── test/
+├── .env.example
+├── .gitignore
+├── package.json
+└── README.md
 ```
 
-## Compile and run the project
+## Getting Started
+
+### Prerequisites
+
+Make sure you have installed:
+
+- Node.js
+- npm
+- MongoDB Community Server
+- Git
+
+### Installation
+
+Clone the repository:
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+git clone https://github.com/irtazaahmad/taskflow-backend.git
 ```
 
-## Run tests
+Navigate to the project directory:
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+cd taskflow-backend
 ```
 
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+Install dependencies:
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+npm install
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+### Environment Configuration
 
-## Observability
+Create a `.env` file in the backend root directory.
 
-In production applications, observability is essential for understanding how your system behaves, detecting issues early, and maintaining reliable performance.
+Use `.env.example` as a reference.
 
-[NestJS Observe](https://observe.nestjs.com) automatically instruments your NestJS application, giving you deep visibility into your system with minimal setup:
+```env
+JWT_SECRET=your_secure_random_secret
+JWT_EXPIRES_IN=3600
+```
 
-- **Distributed tracing:** Follow requests across services and understand how they flow through your system.
-- **Waterfall analysis:** Visualize request execution and identify slow operations, bottlenecks, and unexpected delays.
-- **Performance analysis:** Analyze application performance in real time and quickly pinpoint areas that need optimization.
-- **Metrics:** Track key application and infrastructure metrics to understand system health and performance trends.
-- **Logging:** Centralize and correlate logs with traces and other telemetry to make debugging easier.
-- **Error tracking:** Detect errors quickly and investigate their root causes with the surrounding context.
-- **SLA monitoring:** Track service-level objectives and identify when your application is approaching or exceeding defined thresholds.
-- **Alarms and alerts:** Set up alerts for critical errors, performance degradation, SLA violations, and other anomalies so your team can react quickly.
+**Important:** Never commit your actual `.env` file or expose your JWT secret.
 
-To add it to this project, run this and approve the code it prints at [observe.nestjs.com/link](https://observe.nestjs.com/link) - signing up for free if you have no account:
+Make sure MongoDB is running and your database connection configuration in the application points to your MongoDB instance.
+
+### Running the Application
+
+Development mode:
 
 ```bash
-$ npx @nestjs/observe link
+npm run start:dev
 ```
 
-It installs `@nestjs/observe`, wires it into `AppModule` and `main.ts`, and writes the app key and secret into `.env`, which every `nest start` script (`start`, `start:dev`, `start:debug`) then loads. In production, set `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` in the environment instead.
-
-Or do it by hand:
+Production build:
 
 ```bash
-$ npm install @nestjs/observe
+npm run build
+npm run start:prod
 ```
 
-Then follow the [setup guide](https://docs.nestjs.com/observability/sdk) - it takes a single import and an app key.
+The API runs at:
 
-The free plan needs no payment details and covers 300,000 events a month. You can also browse the [live demo](https://www.observe-demo.nestjs.com/dashboard) first - the whole dashboard over a busy service's data, with nothing to install.
+```text
+http://localhost:3000
+```
 
-## Resources
+## API Endpoints
 
-Check out a few resources that may come in handy when working with NestJS:
+### Authentication
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Auto-instrument your application with [NestJS Observe](https://observe.nestjs.com). Distributed tracing, metrics, and logging made easy. Error tracking and performance monitoring for your NestJS applications.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+| Method | Endpoint         | Description                    | Access    |
+| ------ | ---------------- | ------------------------------ | --------- |
+| POST   | `/auth/register` | Register a new user            | Public    |
+| POST   | `/auth/login`    | Log in                         | Public    |
+| GET    | `/auth/profile`  | Get authenticated user profile | Protected |
 
-## Support
+### Tasks
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+| Method | Endpoint     | Description        | Access    |
+| ------ | ------------ | ------------------ | --------- |
+| POST   | `/tasks`     | Create a task      | Protected |
+| GET    | `/tasks`     | Get personal tasks | Protected |
+| GET    | `/tasks/:id` | Get a task by ID   | Protected |
+| PATCH  | `/tasks/:id` | Update a task      | Protected |
+| DELETE | `/tasks/:id` | Delete a task      | Protected |
 
-## Stay in touch
+### Authentication
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+Protected endpoints require a JWT access token.
+
+Include the token in the Authorization header:
+
+```http
+Authorization: Bearer YOUR_ACCESS_TOKEN
+```
+
+### Example Requests
+
+**Register a user**
+
+`POST /auth/register`
+
+```json
+{
+  "name": "Alice",
+  "email": "alice@example.com",
+  "password": "Password123"
+}
+```
+
+**Log in**
+
+`POST /auth/login`
+
+```json
+{
+  "email": "alice@example.com",
+  "password": "Password123"
+}
+```
+
+**Create a task**
+
+`POST /tasks`
+
+```json
+{
+  "title": "Complete backend development"
+}
+```
+
+The authenticated user's ID is automatically associated with the task.
+
+## Authorization and Data Ownership
+
+TaskFlow implements user-specific task ownership.
+
+- Users can only retrieve their own tasks.
+- Users cannot access another user's tasks by ID.
+- Users cannot update another user's tasks.
+- Users cannot delete another user's tasks.
+- Unauthenticated requests to protected endpoints are rejected.
+
+## Validation and Error Handling
+
+The API uses NestJS ValidationPipe and class-validator to validate incoming requests.
+
+Common HTTP status codes:
+
+| Status | Meaning                           |
+| ------ | --------------------------------- |
+| 200    | Request successful                |
+| 201    | Resource created                  |
+| 400    | Bad request / validation error    |
+| 401    | Unauthorized                      |
+| 404    | Resource not found                |
+| 409    | Conflict, such as duplicate email |
+
+## Testing
+
+TypeScript compilation check:
+
+```bash
+npx tsc --noEmit
+```
+
+Run unit tests:
+
+```bash
+npm run test
+```
+
+Run end-to-end tests:
+
+```bash
+npm run test:e2e
+```
+
+## Future Improvements
+
+- React frontend integration
+- Task filtering and pagination
+- Task priority and due dates
+- API documentation using Swagger
+- Automated testing
+- Production deployment
+
+## Author
+
+**Irtaza Ahmad**
+
+GitHub: [@irtazaahmad](https://github.com/irtazaahmad)
 
 ## License
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+This project is currently a personal learning project.
